@@ -16,7 +16,7 @@ Runs on port 3001. Runtime and builds use Node.js 22; installs use Bun 1.4.5. Ne
 ## How it talks to FastAPI
 
 - Server components (`home`, institution timeline) call FastAPI directly with `API_BASE_URL` via `src/lib/api-server.ts` (`src/services/{stats,institutions}.ts`).
-- Client components call same-origin routes proxied to FastAPI: `src/app/api/v1/[...path]/route.ts` forwards `/api/v1/*` (method, body, cookies, client IP, status, `Set-Cookie`, `Cache-Control`), and `src/app/uploads/[...path]/route.ts` forwards `/uploads/*`.
+- Client components call same-origin routes proxied to FastAPI: `src/app/api/v1/[...path]/route.ts` forwards `/api/v1/*` (method, body, cookies, status, `Set-Cookie`, `Cache-Control`), and `src/app/uploads/[...path]/route.ts` forwards `/uploads/*`. The proxy forwards a client IP only from Vercel's own header. A browser-supplied `X-Forwarded-For` is not copied.
 - `src/proxy.ts` sets per-request nonce CSP and security headers, same policy as `fullstack-app`.
 
 ## Pages
