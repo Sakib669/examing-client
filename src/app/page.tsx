@@ -12,6 +12,7 @@ import {
 import { LogoMark } from "@/components/logo-mark";
 import { buttonVariants } from "@/components/ui/button";
 import { formatBnNumber, toBn } from "@/lib/bn";
+import { platformClientIp } from "@/lib/client-ip";
 import { recordVisitAndReadDailyStats } from "@/services/stats";
 import { listInstitutionCards, type InstitutionCard } from "@/services/institutions";
 
@@ -55,10 +56,7 @@ function InstitutionGrid({ items }: { items: InstitutionCard[] }) {
 
 export default async function HomePage() {
   const headerList = await headers();
-  const ip =
-    headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headerList.get("x-real-ip")?.trim() ||
-    "local";
+  const ip = platformClientIp((name) => headerList.get(name)) ?? "local";
 
   let stats: { uniqueVisitors: number; examsCompleted: number } | null = null;
   try {

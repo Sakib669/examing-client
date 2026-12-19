@@ -1,4 +1,5 @@
 import { backendUrl } from "@/lib/api-server";
+import { platformClientIp } from "@/lib/client-ip";
 
 const FORWARD_REQUEST_HEADERS = [
   "accept",
@@ -31,8 +32,7 @@ export function proxyRequestHeaders(request: Request): Headers {
       headers.set(name, value);
     }
   }
-  const forwarded = request.headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim() || request.headers.get("x-real-ip")?.trim();
+  const ip = platformClientIp((name) => request.headers.get(name));
   if (ip) {
     headers.set("x-forwarded-for", ip);
   }
